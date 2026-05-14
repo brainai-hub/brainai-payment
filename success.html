@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>결제 완료 - BrainAI</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .card {
+        background: white;
+        border-radius: 16px;
+        padding: 48px 40px;
+        max-width: 420px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      }
+      .icon { font-size: 56px; margin-bottom: 20px; }
+      h1 { font-size: 24px; color: #111; margin-bottom: 12px; }
+      p { color: #666; line-height: 1.6; margin-bottom: 8px; }
+      .info-box {
+        background: #f0f7ff;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 24px 0;
+        text-align: left;
+      }
+      .info-box p { color: #333; font-size: 14px; margin-bottom: 4px; }
+      .info-box span { font-weight: 600; color: #0066ff; }
+      .btn {
+        display: inline-block;
+        background: #111;
+        color: white;
+        padding: 14px 32px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon">🎉</div>
+      <h1>결제가 완료되었습니다!</h1>
+      <p>BrainAI 솔로프리너 코칭 신청이 확정되었습니다.</p>
+
+      <div class="info-box">
+        <p>주문번호: <span id="orderId">-</span></p>
+        <p>결제금액: <span id="amount">-</span></p>
+        <p>결제수단: <span id="method">-</span></p>
+      </div>
+
+      <p style="font-size:14px; color:#888;">
+        등록하신 이메일로 줌 링크를 보내드립니다.<br />
+        24시간 이내 발송 예정입니다.
+      </p>
+
+      <a href="https://brainai.carrd.co" class="btn">메인으로 돌아가기</a>
+    </div>
+
+    <script>
+      // URL 파라미터에서 결제 정보 추출
+      const params = new URLSearchParams(window.location.search);
+      const paymentKey = params.get("paymentKey");
+      const orderId = params.get("orderId");
+      const amount = params.get("amount");
+
+      // 결제 승인 API 호출
+      async function confirmPayment() {
+        try {
+          const res = await fetch("/api/confirm", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ paymentKey, orderId, amount: Number(amount) }),
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            document.getElementById("orderId").textContent = data.orderId;
+            document.getElementById("amount").textContent =
+              Number(data.amount).toLocaleString() + "원";
+            document.getElementById("method").textContent = data.method;
+          } else {
+            alert("결제 승인 중 오류가 발생했습니다: " + data.error);
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      if (paymentKey && orderId && amount) {
+        confirmPayment();
+      }
+    </script>
+  </body>
+</html>

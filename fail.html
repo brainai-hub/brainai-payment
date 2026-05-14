@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>결제 실패 - BrainAI</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .card {
+        background: white;
+        border-radius: 16px;
+        padding: 48px 40px;
+        max-width: 420px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      }
+      .icon { font-size: 56px; margin-bottom: 20px; }
+      h1 { font-size: 24px; color: #111; margin-bottom: 12px; }
+      p { color: #666; line-height: 1.6; margin-bottom: 8px; }
+      .error-box {
+        background: #fff0f0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 24px 0;
+        text-align: left;
+      }
+      .error-box p { color: #cc0000; font-size: 14px; }
+      .btn {
+        display: inline-block;
+        background: #111;
+        color: white;
+        padding: 14px 32px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon">😢</div>
+      <h1>결제에 실패했습니다</h1>
+      <p>결제 처리 중 문제가 발생했습니다.</p>
+
+      <div class="error-box">
+        <p id="errorMsg">알 수 없는 오류가 발생했습니다.</p>
+      </div>
+
+      <p style="font-size:14px; color:#888; margin-bottom: 24px;">
+        문제가 반복되면 메일로 문의해 주세요.
+      </p>
+
+      <a href="https://brainai.carrd.co" class="btn">다시 시도하기</a>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const msg = params.get("message");
+      if (msg) {
+        document.getElementById("errorMsg").textContent = decodeURIComponent(msg);
+      }
+    </script>
+  </body>
+</html>
